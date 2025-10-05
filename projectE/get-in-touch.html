@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get In Touch</title>
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+</head>
+<body class="bg-white">
+  <section class="px-4 py-8">
+    <h3 class="text-xl font-bold text-center mb-6">Get In Touch</h3>
+    <div class="mb-6">
+      <a href="tel:+1234567890" class="block bg-blue-600 text-white p-4 rounded text-center font-medium cursor-pointer">
+        <div class="flex items-center justify-center gap-2">
+          <div class="w-5 h-5 flex items-center justify-center">
+            <i class="ri-phone-fill"></i>
+          </div>
+          Call Now: (071) 123-4567
+        </div>
+      </a>
+    </div>
+    <div class="bg-gray-50 p-4 rounded-lg mb-6">
+      <h4 class="font-medium mb-4">Request a Quote</h4>
+      <form class="space-y-4" id="quote-form">
+        <div>
+          <input type="text" placeholder="Your Name" class="w-full p-3 border-none bg-white rounded text-sm" required>
+        </div>
+        <div>
+          <input type="tel" placeholder="Phone Number" class="w-full p-3 border-none bg-white rounded text-sm" required>
+        </div>
+        <div>
+          <select class="w-full p-3 border-none bg-white rounded text-sm appearance-none">
+            <option>Select Service Type</option>
+            <option>AC Installation</option>
+            <option>AC Repair</option>
+            <option>Electrical Repair</option>
+            <option>Emergency Service</option>
+          </select>
+        </div>
+        <div>
+          <textarea placeholder="Describe your issue..." rows="3" class="w-full p-3 border-none bg-white rounded text-sm resize-none"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-blue-800 text-white p-3 rounded font-medium cursor-pointer">Submit Request</button>
+      </form>
+    </div>
+    <div class="space-y-4 text-sm">
+      <div class="flex items-center gap-3">
+        <div class="w-6 h-6 flex items-center justify-center">
+          <i class="ri-map-pin-line text-blue-600"></i>
+        </div>
+        <div>
+          <p class="font-medium">Service Area</p>
+          <p class="text-gray-600">Downtown Metro & Surrounding Areas</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-6 h-6 flex items-center justify-center">
+          <i class="ri-time-line text-blue-600"></i>
+        </div>
+        <div>
+          <p class="font-medium">Business Hours</p>
+          <p class="text-gray-600">Mon-Fri: 8AM-6PM | Sat: 9AM-4PM</p>
+          <p class="text-gray-600">Emergency: 24/7 Available</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    document.getElementById('quote-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = this.querySelector('input[placeholder="Your Name"]').value;
+      const phone = this.querySelector('input[placeholder="Phone Number"]').value;
+      const service = this.querySelector('select').value;
+      if (!name || !phone || service === 'Select Service Type') {
+        alert('Please fill in all required fields');
+        return;
+      }
+      alert('Quote request submitted successfully! We\'ll contact you soon.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
